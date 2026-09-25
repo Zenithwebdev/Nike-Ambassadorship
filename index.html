@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Ambassadorship Application</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <!-- Google Fonts for Nike Inter / Oswald typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0c0c0c;
+            --card-bg: rgba(20, 20, 20, 0.85);
+            --card-border: #282828;
+            --accent-color: #e5ff00; /* Energetic Nike Volt */
+            --accent-hover: #ccff00;
+            --text-primary: #ffffff;
+            --text-muted: #999999;
+            --input-bg: #181818;
+            --input-border: #333333;
+            --error-red: #ff4d4d;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient glowing circles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(229, 255, 0, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -10%;
+            right: -10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(229, 255, 0, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Top accent stripe */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            border-top-left-radius: var(--radius-lg);
+            border-top-right-radius: var(--radius-lg);
+        }
+
+        .logo-space {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .nike-swoosh {
+            width: 80px;
+            height: auto;
+            fill: var(--text-primary);
+            transition: var(--transition-smooth);
+            filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.1));
+        }
+
+        .nike-swoosh:hover {
+            transform: scale(1.05) rotate(-2deg);
+            fill: var(--accent-color);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .heading {
+            font-family: var(--font-heading);
+            font-size: 2.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(180deg, #ffffff 30%, #aaaaaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subheading {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .form-label span {
+            color: var(--accent-color);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-input {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            color: var(--text-primary);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            transition: var(--transition-smooth);
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: #555555;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-color);
+            background-color: #1e1e1e;
+            box-shadow: 0 0 0 4px rgba(229, 255, 0, 0.1);
+        }
+
+        .form-group.error .form-input {
+            border-color: var(--error-red);
+        }
+
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.75rem;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: #000000;
+            font-family: var(--font-body);
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 20px rgba(229, 255, 0, 0.2);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(229, 255, 0, 0.35);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Spinner animation */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(0, 0, 0, 0.2);
+            border-top-color: #000000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .error-card {
+            background: #181818;
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            border-radius: var(--radius-lg);
+            max-width: 460px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 77, 77, 0.15);
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition-smooth);
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-overlay.active .error-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .error-icon-container {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 77, 77, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            color: var(--error-red);
+        }
+
+        .error-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .error-body-text {
+            color: #cccccc;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            text-align: left;
+            background: #111111;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--error-red);
+        }
+
+        .modal-close-btn {
+            background: #2a2a2a;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-btn:hover {
+            background: #3a3a3a;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .heading {
+                font-size: 1.8rem;
+            }
+
+            .error-card {
+                padding: 20px;
+            }
+        }
+        .logo{
+            height: 70px;
+            width: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- Nike Logo Container -->
+        <div class="logo-space" title="Nike Swoosh Logo">
+            <img src="logo.png" alt="" class="logo">
+        </div>
+
+        <!-- Heading Section -->
+        <header class="header">
+            <h1 class="heading">Nike Ambassadorship</h1>
+            <p class="subheading">Apply to join the global squad of Nike creators.</p>
+        </header>
+
+        <!-- Form Elements -->
+        <form id="ambassadorForm" novalidate>
+
+            <!-- Channel Name Field -->
+            <div class="form-group" id="channelGroup">
+                <label for="channelName" class="form-label">Channel Name <span>*</span></label>
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        id="channelName"
+                        class="form-input"
+                        placeholder="e.g. YouTube/ Twitch / NikeAthlete"
+                        required
+                    >
+                </div>
+                <div class="error-message">Please enter your channel or creator name.</div>
+            </div>
+
+            <!-- Code Field -->
+            <div class="form-group" id="codeGroup">
+                <label for="inviteCode" class="form-label">Code <span>*</span></label>
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        id="inviteCode"
+                        class="form-input"
+                        placeholder="e.g. NKE-2026-AMB"
+                        required
+                    >
+                </div>
+                <div class="error-message">Please enter your invitation code.</div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group" id="emailGroup">
+                <label for="email" class="form-label">Email <span>*</span></label>
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        id="email"
+                        class="form-input"
+                        placeholder="example@mail.com"
+                        required
+                    >
+                </div>
+                <div class="error-message">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" class="submit-btn">
+                <span class="spinner" id="spinner"></span>
+                <span id="btnText">Access</span>
+            </button>
+        </form>
+    </main>
+
+    <div class="modal-overlay" id="errorModal" role="dialog" aria-modal="true">
+        <div class="error-card">
+            <div class="error-icon-container">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+            <h2 class="error-title">Connection Error</h2>
+            <p class="error-body-text">
+                the server is currently down due to technical issues. please contact the administrator or the technical support team so they can investigate the issue and restore normal service as soon as possible. thanks for your patient and understanding
+            </p>
+            <button class="modal-close-btn" id="closeModalBtn">Dismiss</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('ambassadorForm');
+            const channelInput = document.getElementById('channelName');
+            const codeInput = document.getElementById('inviteCode');
+            const emailInput = document.getElementById('email');
+
+            const channelGroup = document.getElementById('channelGroup');
+            const codeGroup = document.getElementById('codeGroup');
+            const emailGroup = document.getElementById('emailGroup');
+
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('spinner');
+
+            const errorModal = document.getElementById('errorModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            // Clear validation error on typing
+            [channelInput, codeInput, emailInput].forEach(input => {
+                input.addEventListener('input', () => {
+                    input.closest('.form-group').classList.remove('error');
+                });
+            });
+
+            // Form Submit Logic
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate Channel Name
+                if (!channelInput.value.trim()) {
+                    channelGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    channelGroup.classList.remove('error');
+                }
+
+                // Validate Code
+                if (!codeInput.value.trim()) {
+                    codeGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    codeGroup.classList.remove('error');
+                }
+
+                // Validate Email
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(emailInput.value.trim())) {
+                    emailGroup.classList.add('error');
+                    isValid = false;
+                } else {
+                    emailGroup.classList.remove('error');
+                }
+
+                if (!isValid) return;
+
+                // Show Loading state on button
+                submitBtn.disabled = true;
+                btnText.textContent = 'Processing...';
+                spinner.style.display = 'inline-block';
+
+                // Simulate network request delay (1.5 seconds)
+                setTimeout(() => {
+                    // Reset button state
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Submit Application';
+                    spinner.style.display = 'none';
+
+                    // Display Error Card Modal
+                    errorModal.classList.add('active');
+                }, 1500);
+            });
+
+            // Close Modal Event Listener
+            closeModalBtn.addEventListener('click', () => {
+                errorModal.classList.remove('active');
+            });
+
+            // Close modal when clicking outside of card
+            errorModal.addEventListener('click', (e) => {
+                if (e.target === errorModal) {
+                    errorModal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
